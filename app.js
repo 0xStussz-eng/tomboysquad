@@ -21,7 +21,7 @@ const squads = {
   mainSquad: [
     {
       name: "Yuzuki",
-      handle: "aken",
+      handle: "yuzuki",
       discordId: "1489175601158819931",
       music: "1999",
       artist: "hev abi",
