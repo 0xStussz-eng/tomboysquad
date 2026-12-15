@@ -9,14 +9,25 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tomboysquad.xyz" />
   <meta property="og:title" content="TomboySquad" />
-  <meta property="og:description" content="All Of God Mother" />
+  <meta property="og:description" content="all of God" />
   <meta name="theme-color" content="#000000" />
 </head>
 <body>
 
+  <!-- Fullscreen dynamic member GIF background -->
+  <div id="siteBg" class="site-bg"></div>
+  <div class="site-bg-dim"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
   <div id="intro" class="intro">
     <div class="intro-inner">
-      <div class="sigil-mark">TS</div>
+      <img
+        class="intro-gif"
+        src="https://www.image2url.com/r2/default/gifs/1797329750587-c091de9d-59e4-428a-9fb4-e313fa23d16a.gif"
+        alt="TomboySquad"
+        draggable="false"
+      />
       <p class="intro-prompt">[ click to enter ]</p>
     </div>
   </div>
@@ -33,23 +44,20 @@
     <main>
       <section class="banner">
         <pre class="ascii" id="asciiBanner"></pre>
-        <p class="sub">All Of God Mother</p>
+        <p class="sub">all of God</p>
       </section>
 
       <section id="members" class="members"></section>
     </main>
   </div>
 
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="terminal" role="dialog" aria-modal="true">
-      <div class="terminal-head">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span id="termPath">tbs@tomboysquad:~$</span>
-        <button id="closeModal" aria-label="Close">×</button>
-      </div>
-      <div class="terminal-body" id="terminalBody"></div>
-    </div>
-  </div>
+  <!-- Floating site background music toggle -->
+  <button id="bgMusicToggle" class="bg-music-toggle" aria-label="Toggle background music" title="Toggle background music">
+    <span class="bgm-bars">
+      <i></i><i></i><i></i><i></i><i></i>
+    </span>
+  </button>
+  <audio id="bgMusic" loop preload="auto"></audio>
 
   <script src="app.js"></script>
 </body>

@@ -1,6 +1,9 @@
 const LANYARD_API = "https://api.lanyard.rest/v1/users/";
 const DEFAULT_AVATAR = "https://cdn.discordapp.com/embed/avatars/0.png";
 
+const BG_MUSIC_URL = "https://videotourl.com/audio/1797331809097-ed6146a9-6a55-451f-9b7c-367bcaf5f0a3.mp3";
+const MEMBER_FALLBACK_MUSIC = "https://videotourl.com/audio/1797331809097-ed6146a9-6a55-451f-9b7c-367bcaf5f0a3.mp3";
+
 const ASCII_BANNER = String.raw`
 @@@@@@@   @@@@@@   @@@@@@@@@@    @@@@@@   @@@ @@@   @@@@@@    @@@@@@    @@@  @@@   @@@@@@   @@@@@@@   
 @@@@@@@  @@@@@@@@  @@@@@@@@@@@  @@@@@@@@  @@@ @@@  @@@@@@@   @@@@@@@@   @@@  @@@  @@@@@@@@  @@@@@@@@  
@@ -15,22 +18,61 @@ const ASCII_BANNER = String.raw`
 `;
 
 const squads = {
-  hof: [
-    { name: "deuce", discordId: "1489175601158819931", music: "", background: "" },
-    { name: "highcaliber", discordId: "945989962678030357", music: "", background: "" },
-    { name: "s4xt", discordId: "1501095460281254009", music: "", background: "" },
-  ],
-  heirs: [
-    { name: "saiyan lust", discordId: "1339576914108612668", music: "", background: "" },
-    { name: "mr.", discordId: "1236005010173722778", music: "", background: "" },
-  ],
   mainSquad: [
-    { name: "Yuzuki", music: "", background: "", discordId: "1489175601158819931" },
-    { name: "loveley", music: "", background: "", discordId: "945989962678030357" },
-    { name: "primo", music: "", background: "", discordId: "1501095460281254009" },
-    { name: "nami", music: "", background: "", discordId: "1339576914108612668" },
-    { name: "xuan", music: "", background: "", discordId: "1236005010173722778" },
-    { name: "aestelle", music: "", background: "", discordId: "1245720094705979422" },
+    {
+      name: "Yuzuki",
+      handle: "aken",
+      discordId: "1489175601158819931",
+      music: "1999",
+      artist: "hev abi",
+      musicUrl: MEMBER_FALLBACK_MUSIC,
+      background: "assets/yuzuki.gif",
+    },
+    {
+      name: "loveley",
+      handle: "loveley",
+      discordId: "945989962678030357",
+      music: "impulsive",
+      artist: "the kidszn",
+      musicUrl: MEMBER_FALLBACK_MUSIC,
+      background: "assets/loveley.gif",
+    },
+    {
+      name: "primo",
+      handle: "primo",
+      discordId: "1501095460281254009",
+      music: "tequila rose",
+      artist: "hellmerry",
+      musicUrl: MEMBER_FALLBACK_MUSIC,
+      background: "assets/primo.gif",
+    },
+    {
+      name: "nami",
+      handle: "nami",
+      discordId: "1339576914108612668",
+      music: "she's my collar",
+      artist: "gorillaz",
+      musicUrl: MEMBER_FALLBACK_MUSIC,
+      background: "assets/nami.gif",
+    },
+    {
+      name: "xuan",
+      handle: "xuan",
+      discordId: "1236005010173722778",
+      music: "margarita",
+      artist: "uncle dags",
+      musicUrl: MEMBER_FALLBACK_MUSIC,
+      background: "assets/xuan.gif",
+    },
+    {
+      name: "aestelle",
+      handle: "aestelle",
+      discordId: "1245720094705979422",
+      music: "chinay",
+      artist: "la mave",
+      musicUrl: MEMBER_FALLBACK_MUSIC,
+      background: "assets/aestelle.gif",
+    },
   ],
 };
 
@@ -38,16 +80,44 @@ const intro = document.getElementById("intro");
 const root = document.getElementById("root");
 const asciiBanner = document.getElementById("asciiBanner");
 const membersEl = document.getElementById("members");
-const modal = document.getElementById("modal");
-const closeModal = document.getElementById("closeModal");
-const terminalBody = document.getElementById("terminalBody");
-const termPath = document.getElementById("termPath");
+const bgMusic = document.getElementById("bgMusic");
+const bgMusicToggle = document.getElementById("bgMusicToggle");
+const siteBg = document.getElementById("siteBg");
 
 asciiBanner.textContent = ASCII_BANNER.trim();
+
+bgMusic.src = BG_MUSIC_URL;
+bgMusic.volume = 0.35;
+
+function setSiteBackground(bgPath) {
+  if (bgPath) {
+    siteBg.style.backgroundImage = `url('${bgPath}')`;
+    siteBg.classList.add("show");
+  } else {
+    siteBg.classList.remove("show");
+  }
+}
 
 intro.addEventListener("click", () => {
   intro.classList.add("hide");
   root.classList.remove("hidden");
+
+  bgMusic.play().then(() => {
+    bgMusicToggle.classList.remove("muted");
+  }).catch(() => {
+    bgMusicToggle.classList.add("muted");
+  });
+});
+
+bgMusicToggle.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (bgMusic.paused) {
+    bgMusic.play();
+    bgMusicToggle.classList.remove("muted");
+  } else {
+    bgMusic.pause();
+    bgMusicToggle.classList.add("muted");
+  }
 });
 
 function statusClass(state) {
@@ -66,20 +136,129 @@ function avatarUrl(user) {
   return DEFAULT_AVATAR;
 }
 
+function bannerUrl(user) {
+  if (user && user.banner) {
+    const ext = user.banner.startsWith("a_") ? "gif" : "png";
+    return `https://cdn.discordapp.com/banners/${user.id}/${user.banner}.${ext}?size=600`;
+  }
+  return "";
+}
+
+function decorationUrl(data) {
+  const deco = data?.discord_user?.avatar_decoration_data;
+  if (deco && deco.asset) {
+    return `https://cdn.discordapp.com/avatar-decoration-presets/${deco.asset}.png?size=160`;
+  }
+  return "";
+}
+
+function effectUrl(data) {
+  const effect = data?.discord_user?.profile_effect?.asset;
+  if (effect) {
+    return `https://cdn.discordapp.com/profile-effects/${effect}.png?size=256`;
+  }
+  return "";
+}
+
 function buildCard(member) {
   const card = document.createElement("div");
-  card.className = "member";
+  card.className = "member-card";
   card.dataset.id = member.discordId;
+  card.dataset.bg = member.background;
 
   card.innerHTML = `
-    <div class="avatar-wrap">
-      <img src="${DEFAULT_AVATAR}" alt="${member.name}" loading="lazy" />
-      <span class="status-dot offline"></span>
+    <div class="card-bg"></div>
+    <div class="card-content">
+      <div class="avatar-section">
+        <div class="avatar-wrap">
+          <img class="avatar" src="${DEFAULT_AVATAR}" alt="${member.name}" loading="lazy" />
+          <span class="status-dot offline"></span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">${member.name}</div>
+          <div class="member-handle">@${member.handle}</div>
+        </div>
+      </div>
+      <div class="extra-info">
+        <div class="info-row">
+          <div class="info-label">discord activity</div>
+          <div class="info-value" id="activity-${member.discordId}">idle</div>
+        </div>
+
+        <div class="member-music-box">
+          <button class="member-music-play" type="button" aria-label="Play member track">▶</button>
+          <div class="member-music-meta">
+            <div class="member-music-track">${member.music || "no track"}</div>
+            <div class="member-music-artist">${member.artist || ""}</div>
+          </div>
+        </div>
+
+        <audio class="member-audio" preload="none" src="${member.musicUrl}"></audio>
+      </div>
     </div>
-    <p class="member-name">${member.name}</p>
   `;
 
-  card.addEventListener("click", () => openProfile(member, card));
+  const audio = card.querySelector(".member-audio");
+  const playBtn = card.querySelector(".member-music-play");
+
+  playBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      document.querySelectorAll(".member-card audio").forEach((other) => {
+        if (other !== audio) {
+          other.pause();
+          other.currentTime = 0;
+          const otherBtn = other.closest(".member-card")?.querySelector(".member-music-play");
+          if (otherBtn) otherBtn.textContent = "▶";
+        }
+      });
+      audio.play();
+      playBtn.textContent = "❚❚";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶";
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    playBtn.textContent = "▶";
+  });
+
+  card.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isAlreadyActive = card.classList.contains("active");
+
+    document.querySelectorAll(".member-card.active").forEach((c) => {
+      if (c !== card) {
+        c.classList.remove("active");
+        const a = c.querySelector("audio");
+        if (a) {
+          a.pause();
+          a.currentTime = 0;
+        }
+        const btn = c.querySelector(".member-music-play");
+        if (btn) btn.textContent = "▶";
+      }
+    });
+
+    card.classList.toggle("active");
+
+    if (!isAlreadyActive) {
+      setSiteBackground(member.background);
+      document.querySelectorAll(".member-card audio").forEach((a) => {
+        if (a !== audio) {
+          a.pause();
+          a.currentTime = 0;
+        }
+      });
+    } else {
+      setSiteBackground("");
+      audio.pause();
+      audio.currentTime = 0;
+      playBtn.textContent = "▶";
+    }
+  });
+
   return card;
 }
 
@@ -87,107 +266,78 @@ function renderSquad(list) {
   list.forEach((member) => {
     const card = buildCard(member);
     membersEl.appendChild(card);
-    loadPresence(member.discordId, card);
+    loadPresence(member, card);
   });
 }
 
-async function loadPresence(discordId, card) {
+async function loadPresence(member, card) {
   try {
-    const res = await fetch(`${LANYARD_API}${discordId}`);
+    const res = await fetch(`${LANYARD_API}${member.discordId}`);
     const json = await res.json();
     if (!json.success) return;
 
     const data = json.data;
+    const user = data.discord_user;
+
     const dot = card.querySelector(".status-dot");
     dot.className = "status-dot " + statusClass(data.discord_status);
 
-    const img = card.querySelector(".avatar-wrap img");
-    img.src = avatarUrl(data.discord_user);
+    const avatarWrap = card.querySelector(".avatar-wrap");
+    const avatarImg = avatarWrap.querySelector("img.avatar");
+    avatarImg.src = avatarUrl(user);
+
+    const deco = decorationUrl(data);
+    if (deco) {
+      const img = document.createElement("img");
+      img.className = "decoration";
+      img.src = deco;
+      avatarWrap.appendChild(img);
+    }
+
+    const eff = effectUrl(data);
+    if (eff) {
+      const img = document.createElement("img");
+      img.className = "effect";
+      img.src = eff;
+      avatarWrap.appendChild(img);
+    }
+
+    const banner = bannerUrl(user);
+    const bg = card.querySelector(".card-bg");
+    if (banner) {
+      bg.style.backgroundImage = `url('${banner}')`;
+    } else if (member.background) {
+      bg.style.backgroundImage = `url('${member.background}')`;
+    }
+
+    const act = data.activities && data.activities.find((a) => a.type !== 4);
+    const activityEl = card.querySelector(`#activity-${member.discordId}`);
+    if (activityEl) {
+      if (!act) {
+        activityEl.textContent = "no current activity";
+      } else if (act.type === 2 && act.name === "Spotify") {
+        activityEl.textContent = `spotify: ${act.details || ""} — ${act.state || ""}`;
+      } else {
+        activityEl.textContent = `${act.name}${act.details ? " — " + act.details : ""}`;
+      }
+    }
   } catch (err) {
-    console.warn("presence failed", discordId, err);
+    console.warn("presence failed", member.discordId, err);
   }
 }
 
-async function fetchPresence(discordId) {
-  try {
-    const res = await fetch(`${LANYARD_API}${discordId}`);
-    const json = await res.json();
-    return json.success ? json.data : null;
-  } catch {
-    return null;
-  }
-}
-
-async function openProfile(member, card) {
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  termPath.textContent = `tbs@tomboysquad: ~/profiles/${member.name.toLowerCase()}`;
-
-  const imgSrc = card.querySelector(".avatar-wrap img").src;
-  const dotClass = card.querySelector(".status-dot").className.replace("status-dot ", "");
-
-  terminalBody.innerHTML = `
-    <div class="profile-bg" style="${member.background ? `background-image:url('${member.background}')` : ""}"></div>
-    <div class="profile-content">
-      <p class="line-err">tbs@tomboysquad:~$ get-profile --name "${member.name}"</p>
-      <p class="line-ok">● [ ok ] profile loaded</p>
-      <p class="line-dim">fetching profile from discord [ ok ]</p>
-
-      <div class="profile-row">
-        <img class="profile-avatar" src="${imgSrc}" alt="${member.name}" />
-        <div>
-          <div class="profile-name">${member.name.toUpperCase()}</div>
-          <div class="profile-handle">@${member.name.toLowerCase()}</div>
-        </div>
-      </div>
-
-      <div class="profile-meta">
-        <p><span>status&nbsp;&nbsp;:</span> <b id="pStatus">${dotClass}</b></p>
-        <p><span>activity&nbsp;:</span> <b id="pActivity">fetching...</b></p>
-        <p><span>views&nbsp;&nbsp;&nbsp;:</span> <b>${Math.floor(Math.random() * 40) + 1}</b></p>
-      </div>
-
-      <div class="audio-wrap">
-        ${member.music ? `<audio controls src="${member.music}"></audio>` : `<p class="line-dim">no audio attached</p>`}
-      </div>
-
-      <p class="line-err" style="margin-top:18px">tbs@tomboysquad:~$</p>
-    </div>
-  `;
-
-  const data = await fetchPresence(member.discordId);
-  const activityEl = document.getElementById("pActivity");
-  if (!activityEl) return;
-
-  if (!data) {
-    activityEl.textContent = "unavailable";
-    return;
-  }
-
-  const status = data.discord_status || "offline";
-  document.getElementById("pStatus").textContent = status;
-
-  const act = data.activities && data.activities.find((a) => a.type !== 4);
-  if (!act) {
-    activityEl.textContent = "idle / nothing";
-  } else if (act.type === 2 && act.name === "Spotify") {
-    activityEl.textContent = `spotify: ${act.details || ""} — ${act.state || ""}`;
-  } else {
-    activityEl.textContent = `${act.name}${act.details ? " — " + act.details : ""}`;
-  }
-}
-
-closeModal.addEventListener("click", () => {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-});
-
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) closeModal.click();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal.classList.contains("open")) closeModal.click();
+document.addEventListener("click", () => {
+  document.querySelectorAll(".member-card.active").forEach((c) => {
+    c.classList.remove("active");
+    const audio = c.querySelector("audio");
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    const btn = c.querySelector(".member-music-play");
+    if (btn) btn.textContent = "▶";
+  });
+  setSiteBackground("");
 });
 
 renderSquad(squads.mainSquad);
