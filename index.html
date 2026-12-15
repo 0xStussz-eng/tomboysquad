@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>TOMBOYSQUAD</title>
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tomboysquad.xyz" />
+  <meta property="og:title" content="TomboySquad" />
+  <meta property="og:description" content="All Of God Mother" />
+  <meta name="theme-color" content="#000000" />
+</head>
+<body>
+
+  <div id="intro" class="intro">
+    <div class="intro-inner">
+      <div class="sigil-mark">TS</div>
+      <p class="intro-prompt">[ click to enter ]</p>
+    </div>
+  </div>
+
+  <div id="root" class="root hidden">
+    <header class="topbar">
+      <span class="brand">TOMBOYSQUAD.XYZ</span>
+      <nav>
+        <a href="#members">members</a>
+        <a href="#archives">archives</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="banner">
+        <pre class="ascii" id="asciiBanner"></pre>
+        <p class="sub">All Of God Mother</p>
+      </section>
+
+      <section id="members" class="members"></section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="terminal" role="dialog" aria-modal="true">
+      <div class="terminal-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="termPath">tbs@tomboysquad:~$</span>
+        <button id="closeModal" aria-label="Close">×</button>
+      </div>
+      <div class="terminal-body" id="terminalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
