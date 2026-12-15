@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- Fullscreen dynamic member GIF background -->
   <div id="siteBg" class="site-bg"></div>
   <div class="site-bg-dim"></div>
   <div class="grain"></div>
@@ -32,12 +31,19 @@
     </div>
   </div>
 
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-bars"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="loader-text">entering squad...</p>
+    </div>
+  </div>
+
+  <!-- Main app -->
   <div id="root" class="root hidden">
     <header class="topbar">
       <span class="brand">TOMBOYSQUAD.XYZ</span>
       <nav>
         <a href="#members">members</a>
-        <a href="#archives">archives</a>
       </nav>
     </header>
 
@@ -51,7 +57,6 @@
     </main>
   </div>
 
-  <!-- Floating site background music toggle -->
   <button id="bgMusicToggle" class="bg-music-toggle" aria-label="Toggle background music" title="Toggle background music">
     <span class="bgm-bars">
       <i></i><i></i><i></i><i></i><i></i>

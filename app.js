@@ -1,20 +1,20 @@
 const LANYARD_API = "https://api.lanyard.rest/v1/users/";
 const DEFAULT_AVATAR = "https://cdn.discordapp.com/embed/avatars/0.png";
-
 const BG_MUSIC_URL = "https://videotourl.com/audio/1797331809097-ed6146a9-6a55-451f-9b7c-367bcaf5f0a3.mp3";
-const MEMBER_FALLBACK_MUSIC = "https://videotourl.com/audio/1797331809097-ed6146a9-6a55-451f-9b7c-367bcaf5f0a3.mp3";
 
-const ASCII_BANNER = String.raw`
-@@@@@@@   @@@@@@   @@@@@@@@@@    @@@@@@   @@@ @@@   @@@@@@    @@@@@@    @@@  @@@   @@@@@@   @@@@@@@   
-@@@@@@@  @@@@@@@@  @@@@@@@@@@@  @@@@@@@@  @@@ @@@  @@@@@@@   @@@@@@@@   @@@  @@@  @@@@@@@@  @@@@@@@@  
-  @@!    @@!  @@@  @@! @@! @@!  @@!  @@@  @@! !@@  !@@       @@!  @@@   @@!  @@@  @@!  @@@  @@!  @@@  
-  !@!    !@!  @!@  !@! !@! !@!  !@!  @!@  !@! @!!  !@!       !@!  @!@   !@!  @!@  !@!  @!@  !@!  @!@  
-  @!!    @!@  !@!  @!! !!@ @!@  @!@  !@!   !@!@!   !!@@!!    @!@  !@!   @!@  !@!  @!@!@!@!  @!@  !@!  
-  !!!    !@!  !!!  !@!   ! !@!  !@!  !!!    @!!!    !!@!!!   !@!  !!!   !@!  !!!  !!!@!!!!  !@!  !!!  
-  !!:    !!:  !!!  !!:     !!:  !!:  !!!    !!:         !:!  !!:!!:!:   !!:  !!!  !!:  !!!  !!:  !!!  
-  :!:    :!:  !:!  :!:     :!:  :!:  !:!    :!:        !:!   :!: :!:    :!:  !:!  :!:  !:!  :!:  !:!  
-   ::    ::::: ::  :::     ::   ::::: ::     ::    :::: ::   ::::: :!   ::::: ::  ::   :::   :::: ::  
-   :      : :  :    :      :     : :  :      :     :: : :     : :  :::   : :  :    :   : :  :: :  :
+const ASCII_BANNER = String.raw`                                                                                        
+                                                                                                                   
+@@@@@@@   @@@@@@   @@@@@@@@@@   @@@@@@@    @@@@@@   @@@ @@@      @@@@@@    @@@@@@    @@@  @@@   @@@@@@   @@@@@@@   
+@@@@@@@  @@@@@@@@  @@@@@@@@@@@  @@@@@@@@  @@@@@@@@  @@@ @@@     @@@@@@@   @@@@@@@@   @@@  @@@  @@@@@@@@  @@@@@@@@  
+  @@!    @@!  @@@  @@! @@! @@!  @@!  @@@  @@!  @@@  @@! !@@     !@@       @@!  @@@   @@!  @@@  @@!  @@@  @@!  @@@  
+  !@!    !@!  @!@  !@! !@! !@!  !@   @!@  !@!  @!@  !@! @!!     !@!       !@!  @!@   !@!  @!@  !@!  @!@  !@!  @!@  
+  @!!    @!@  !@!  @!! !!@ @!@  @!@!@!@   @!@  !@!   !@!@!      !!@@!!    @!@  !@!   @!@  !@!  @!@!@!@!  @!@  !@!  
+  !!!    !@!  !!!  !@!   ! !@!  !!!@!!!!  !@!  !!!    @!!!       !!@!!!   !@!  !!!   !@!  !!!  !!!@!!!!  !@!  !!!  
+  !!:    !!:  !!!  !!:     !!:  !!:  !!!  !!:  !!!    !!:            !:!  !!:!!:!:   !!:  !!!  !!:  !!!  !!:  !!!  
+  :!:    :!:  !:!  :!:     :!:  :!:  !:!  :!:  !:!    :!:           !:!   :!: :!:    :!:  !:!  :!:  !:!  :!:  !:!  
+   ::    ::::: ::  :::     ::    :: ::::  ::::: ::     ::       :::: ::   ::::: :!   ::::: ::  ::   :::   :::: ::  
+   :      : :  :    :      :    :: : ::    : :  :      :        :: : :     : :  :::   : :  :    :   : :  :: :  :   
+                                                                                                                                                                                                                             
 `;
 
 const squads = {
@@ -25,8 +25,10 @@ const squads = {
       discordId: "1489175601158819931",
       music: "1999",
       artist: "hev abi",
-      musicUrl: MEMBER_FALLBACK_MUSIC,
+      musicUrl: "assets/yuzuki.mp3",
       background: "assets/yuzuki.gif",
+      caption: "keep it on the low",
+      ig: null,
     },
     {
       name: "loveley",
@@ -34,8 +36,10 @@ const squads = {
       discordId: "945989962678030357",
       music: "impulsive",
       artist: "the kidszn",
-      musicUrl: MEMBER_FALLBACK_MUSIC,
+      musicUrl: "assets/loveley.mp3",
       background: "assets/loveley.gif",
+      caption: "Cleaners ako tuwing Monday pero hindi ako naglilines dahil di ko naman pinangarap maging gyanitres",
+      ig: "pnd4ley",
     },
     {
       name: "primo",
@@ -43,8 +47,10 @@ const squads = {
       discordId: "1501095460281254009",
       music: "tequila rose",
       artist: "hellmerry",
-      musicUrl: MEMBER_FALLBACK_MUSIC,
+      musicUrl: "assets/primo.mp3",
       background: "assets/primo.gif",
+      caption: "anghell sa lupa, demonyo sa kama",
+      ig: null,
     },
     {
       name: "nami",
@@ -52,8 +58,10 @@ const squads = {
       discordId: "1339576914108612668",
       music: "she's my collar",
       artist: "gorillaz",
-      musicUrl: MEMBER_FALLBACK_MUSIC,
+      musicUrl: "assets/nami.mp3",
       background: "assets/nami.gif",
+      caption: "mag afam nalang",
+      ig: null,
     },
     {
       name: "xuan",
@@ -61,8 +69,10 @@ const squads = {
       discordId: "1236005010173722778",
       music: "margarita",
       artist: "uncle dags",
-      musicUrl: MEMBER_FALLBACK_MUSIC,
+      musicUrl: "assets/xuan.mp3",
       background: "assets/xuan.gif",
+      caption: "working sa umaga pokpok sa gabi",
+      ig: "bigilzzzz",
     },
     {
       name: "aestelle",
@@ -70,13 +80,16 @@ const squads = {
       discordId: "1245720094705979422",
       music: "chinay",
       artist: "la mave",
-      musicUrl: MEMBER_FALLBACK_MUSIC,
+      musicUrl: "assets/aestelle.mp3",
       background: "assets/aestelle.gif",
+      caption: "a low maintenance situationship na every night lang nag uusap na walang pake sakin tas maraming babae pero ako fav niya would heal me this holiday break",
+      ig: null,
     },
   ],
 };
 
 const intro = document.getElementById("intro");
+const loader = document.getElementById("loader");
 const root = document.getElementById("root");
 const asciiBanner = document.getElementById("asciiBanner");
 const membersEl = document.getElementById("members");
@@ -89,6 +102,22 @@ asciiBanner.textContent = ASCII_BANNER.trim();
 bgMusic.src = BG_MUSIC_URL;
 bgMusic.volume = 0.35;
 
+let userWantsBgMusic = true;
+let entered = false;
+
+function startBgMusic() {
+  if (!userWantsBgMusic) return;
+  bgMusic.play().then(() => {
+    bgMusicToggle.classList.remove("muted");
+  }).catch(() => {
+    bgMusicToggle.classList.add("muted");
+  });
+}
+
+function pauseBgMusic() {
+  bgMusic.pause();
+}
+
 function setSiteBackground(bgPath) {
   if (bgPath) {
     siteBg.style.backgroundImage = `url('${bgPath}')`;
@@ -99,22 +128,27 @@ function setSiteBackground(bgPath) {
 }
 
 intro.addEventListener("click", () => {
-  intro.classList.add("hide");
-  root.classList.remove("hidden");
+  if (entered) return;
+  entered = true;
 
-  bgMusic.play().then(() => {
-    bgMusicToggle.classList.remove("muted");
-  }).catch(() => {
-    bgMusicToggle.classList.add("muted");
-  });
+  intro.classList.add("hide");
+  loader.classList.add("show");
+  startBgMusic();
+
+  setTimeout(() => {
+    loader.classList.remove("show");
+    root.classList.remove("hidden");
+  }, 1700);
 });
 
 bgMusicToggle.addEventListener("click", (e) => {
   e.stopPropagation();
   if (bgMusic.paused) {
+    userWantsBgMusic = true;
     bgMusic.play();
     bgMusicToggle.classList.remove("muted");
   } else {
+    userWantsBgMusic = false;
     bgMusic.pause();
     bgMusicToggle.classList.add("muted");
   }
@@ -164,7 +198,10 @@ function buildCard(member) {
   const card = document.createElement("div");
   card.className = "member-card";
   card.dataset.id = member.discordId;
-  card.dataset.bg = member.background;
+
+  const igHtml = member.ig
+    ? `<a class="ig-link" href="https://instagram.com/${member.ig}" target="_blank" rel="noopener noreferrer">@${member.ig}</a>`
+    : "";
 
   card.innerHTML = `
     <div class="card-bg"></div>
@@ -180,6 +217,12 @@ function buildCard(member) {
         </div>
       </div>
       <div class="extra-info">
+        <div class="caption-box">
+          <div class="caption-label">caption</div>
+          <div class="caption-text">${member.caption || ""}</div>
+          ${igHtml}
+        </div>
+
         <div class="info-row">
           <div class="info-label">discord activity</div>
           <div class="info-value" id="activity-${member.discordId}">idle</div>
@@ -193,13 +236,18 @@ function buildCard(member) {
           </div>
         </div>
 
-        <audio class="member-audio" preload="none" src="${member.musicUrl}"></audio>
+        <audio class="member-audio" preload="none" src="${member.musicUrl}" loop></audio>
       </div>
     </div>
   `;
 
   const audio = card.querySelector(".member-audio");
   const playBtn = card.querySelector(".member-music-play");
+  const igLink = card.querySelector(".ig-link");
+
+  if (igLink) {
+    igLink.addEventListener("click", (e) => e.stopPropagation());
+  }
 
   playBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -218,10 +266,6 @@ function buildCard(member) {
       audio.pause();
       playBtn.textContent = "▶";
     }
-  });
-
-  audio.addEventListener("ended", () => {
-    playBtn.textContent = "▶";
   });
 
   card.addEventListener("click", (e) => {
@@ -245,17 +289,27 @@ function buildCard(member) {
 
     if (!isAlreadyActive) {
       setSiteBackground(member.background);
+      pauseBgMusic();
+
       document.querySelectorAll(".member-card audio").forEach((a) => {
         if (a !== audio) {
           a.pause();
           a.currentTime = 0;
         }
       });
+
+      audio.currentTime = 0;
+      audio.play().then(() => {
+        playBtn.textContent = "❚❚";
+      }).catch(() => {
+        playBtn.textContent = "▶";
+      });
     } else {
       setSiteBackground("");
       audio.pause();
       audio.currentTime = 0;
       playBtn.textContent = "▶";
+      startBgMusic();
     }
   });
 
@@ -338,6 +392,7 @@ document.addEventListener("click", () => {
     if (btn) btn.textContent = "▶";
   });
   setSiteBackground("");
+  startBgMusic();
 });
 
 renderSquad(squads.mainSquad);
